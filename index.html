@@ -1,48 +1,170 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
 
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
-  
-  <title>Frontend Mentor | FAQ accordion</title>
+    <title>Frontend Mentor | FAQ accordion</title>
+    <!-- Tailwind v4 Browser CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
-  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
-  <style>
-    .attribution { font-size: 0.6875rem; text-align: center; }
-    .attribution a { color: hsl(228, 45%, 44%); }
-  </style>
-</head>
-<body>
+    <style>
+      @font-face {
+        font-family: "WorkSans";
+        src: url("./assets/fonts/WorkSans-VariableFont_wght.ttf")
+          format("truetype");
+      }
+      body {
+        font-family: "WorkSans", sans-serif;
+      }
+    </style>
+  </head>
 
-  FAQs
+  <!-- FIX 1: Linked your real background-pattern-desktop.svg on the top half with a clean bg-contain style -->
+  <body
+    class="bg-[#f8eeff] min-h-screen flex items-center justify-center p-6 bg-no-repeat bg-top bg-contain"
+    style="
+      background-image: url(&quot;./assets/images/background-pattern-desktop.svg&quot;);
+    "
+  >
+    <!-- Main White Card Container -->
+    <main class="bg-white w-full max-w-xl p-8 rounded-2xl shadow-xl my-20 z-10">
+      <!-- Header: Star Icon + FAQs Text -->
+      <div class="flex items-center gap-4 mb-8">
+        <img
+          src="./assets/images/icon-star.svg"
+          alt="Star Icon"
+          class="w-8 h-8"
+        />
+        <h1 class="text-4xl font-bold text-[#2f1533]">FAQs</h1>
+      </div>
 
-  What is Frontend Mentor, and how will it help me?
+      <!-- Accordion Wrapper -->
+      <div class="divide-y divide-purple-100">
+        <!-- ITEM 1 -->
+        <div class="py-5">
+          <label class="group block cursor-pointer">
+            <input type="checkbox" class="peer hidden" />
+            <div
+              class="flex items-center justify-between w-full text-left font-semibold text-[#2f1533] group-hover:text-purple-600 transition gap-4"
+            >
+              <span>What is Frontend Mentor, and how will it help me?</span>
+              <!-- FIX 2: Corrected conditional class rendering for accurate image paths -->
+              <img
+                src="./assets/images/icon-minus.svg"
+                alt="Minus Icon"
+                class="w-6 h-6 shrink-0 hidden peer-checked:block"
+              />
+              <img
+                src="./assets/images/icon-plus.svg"
+                alt="Plus Icon"
+                class="w-6 h-6 shrink-0 block peer-checked:hidden"
+              />
+            </div>
+            <p
+              class="mt-3 text-sm text-gray-500 leading-relaxed hidden peer-checked:block"
+            >
+              Frontend Mentor offers realistic coding challenges to help
+              developers improve their frontend coding skills with projects in
+              HTML, CSS, and JavaScript. It's suitable for all levels and ideal
+              for portfolio building.
+            </p>
+          </label>
+        </div>
 
-  Frontend Mentor offers realistic coding challenges to help developers improve their 
-  frontend coding skills with projects in HTML, CSS, and JavaScript. It's suitable for 
-  all levels and ideal for portfolio building.
+        <!-- ITEM 2 -->
+        <div class="py-5">
+          <label class="group block cursor-pointer">
+            <input type="checkbox" class="peer hidden" />
+            <div
+              class="flex items-center justify-between w-full text-left font-semibold text-[#2f1533] group-hover:text-purple-600 transition gap-4"
+            >
+              <span>Is Frontend Mentor free?</span>
+              <img
+                src="./assets/images/icon-minus.svg"
+                alt="Minus Icon"
+                class="w-6 h-6 shrink-0 hidden peer-checked:block"
+              />
+              <img
+                src="./assets/images/icon-plus.svg"
+                alt="Plus Icon"
+                class="w-6 h-6 shrink-0 block peer-checked:hidden"
+              />
+            </div>
+            <p
+              class="mt-3 text-sm text-gray-500 leading-relaxed hidden peer-checked:block"
+            >
+              Yes, Frontend Mentor offers both free and premium tiers. The free
+              tier gives you access to a massive library of challenges and
+              starter files to practice with.
+            </p>
+          </label>
+        </div>
 
-  Is Frontend Mentor free?
+        <!-- ITEM 3 -->
+        <div class="py-5">
+          <label class="group block cursor-pointer">
+            <input type="checkbox" class="peer hidden" />
+            <div
+              class="flex items-center justify-between w-full text-left font-semibold text-[#2f1533] group-hover:text-purple-600 transition gap-4"
+            >
+              <span>Can I use Frontend Mentor projects in my portfolio?</span>
+              <img
+                src="./assets/images/icon-minus.svg"
+                alt="Minus Icon"
+                class="w-6 h-6 shrink-0 hidden peer-checked:block"
+              />
+              <img
+                src="./assets/images/icon-plus.svg"
+                alt="Plus Icon"
+                class="w-6 h-6 shrink-0 block peer-checked:hidden"
+              />
+            </div>
+            <p
+              class="mt-3 text-sm text-gray-500 leading-relaxed hidden peer-checked:block"
+            >
+              Absolutely! You can deploy your solutions to platforms like GitHub
+              Pages, Vercel, or Netlify and feature them proudly in your
+              personal developer portfolio.
+            </p>
+          </label>
+        </div>
 
-  Yes, Frontend Mentor offers both free and premium coding challenges, with the free 
-  option providing access to a range of projects suitable for all skill levels.
-
-  Can I use Frontend Mentor projects in my portfolio?
-
-  Yes, you can use projects completed on Frontend Mentor in your portfolio. It's an excellent
-  way to showcase your skills to potential employers!
-
-  How can I get help if I'm stuck on a Frontend Mentor challenge?
-  
-  The best place to get help is inside Frontend Mentor's Discord community. There's a help 
-  channel where you can ask questions and seek support from other community members.
-
-  
-  <footer class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
-    Coded by <a href="#">Your Name Here</a>.
-  </footer>
-</body>
+        <!-- ITEM 4 -->
+        <div class="py-5">
+          <label class="group block cursor-pointer">
+            <input type="checkbox" class="peer hidden" />
+            <div
+              class="flex items-center justify-between w-full text-left font-semibold text-[#2f1533] group-hover:text-purple-600 transition gap-4"
+            >
+              <span>How can I get help if I'm stuck on a challenge?</span>
+              <img
+                src="./assets/images/icon-minus.svg"
+                alt="Minus Icon"
+                class="w-6 h-6 shrink-0 hidden peer-checked:block"
+              />
+              <img
+                src="./assets/images/icon-plus.svg"
+                alt="Plus Icon"
+                class="w-6 h-6 shrink-0 block peer-checked:hidden"
+              />
+            </div>
+            <p
+              class="mt-3 text-sm text-gray-500 leading-relaxed hidden peer-checked:block"
+            >
+              The Frontend Mentor community is highly active. You can submit
+              your solution to get automated feedback and code reviews from
+              other friendly developers.
+            </p>
+          </label>
+        </div>
+      </div>
+    </main>
+  </body>
 </html>
