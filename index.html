@@ -24,6 +24,7 @@
         font-family: "WorkSans", sans-serif;
       }
     </style>
+    <script src="./main.ts" defer></script>
   </head>
 
   <!-- FIX 1: Linked your real background-pattern-desktop.svg on the top half with a clean bg-contain style -->
@@ -56,16 +57,23 @@
             >
               <span>What is Frontend Mentor, and how will it help me?</span>
               <!-- FIX 2: Corrected conditional class rendering for accurate image paths -->
+                      
               <img
                 src="./assets/images/icon-minus.svg"
                 alt="Minus Icon"
-                class="w-6 h-6 shrink-0 hidden peer-checked:block"
+                class="w-6 h-6 shrink-0 hidden" 
               />
               <img
                 src="./assets/images/icon-plus.svg"
                 alt="Plus Icon"
-                class="w-6 h-6 shrink-0 block peer-checked:hidden"
+                class="w-6 h-6 shrink-0 block"
               />
+          
+          </div>
+          <p class="mt-3 text-sm text-gray-500 leading-relaxed hidden">
+            Frontend Mentor offers realistic coding challenges...
+          </p>
+
             </div>
             <p
               class="mt-3 text-sm text-gray-500 leading-relaxed hidden peer-checked:block"
